@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fellbruch</title>
+<meta name="claude:search" content="Fellbruch ist ein schneller 3D-Ego-Shooter im Browser gegen Bots: Man kämpft mit Schusswaffen und verwandelt sich in einen von neun Werwölfen (Feuer, Eis, Geist, Sturm, Stein, Gift, Eisen, Asche, Mond), die klettern und im Nahkampf zuschlagen. Zwei Modi, drei Karten, über 20 Waffen. Mensch-gegen-Werwolf-Shooter, FPS-Spiel.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1014">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fellbruch">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<script>/* Nur auf einer eigenen Internetadresse: als App installierbar */ if (/^http/.test(location.protocol) && top === self) document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'manifest.webmanifest' }));</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="in-menu">
+<canvas id="view" aria-label="Spielansicht"></canvas>
+
+<main id="menu">
+  <header><h1>Fellbruch</h1><p>Schieß, solange du Mensch bist. Reiß, solange du Wolf bist.</p></header>
+  <section class="pick"><h2>Modus</h2><div id="modes" class="row"></div></section>
+  <section class="pick"><h2>Karte</h2><div id="maps" class="row"></div></section>
+  <section class="pick"><h2>Waffen <span id="gold"></span></h2><div id="tabs" class="row"></div><div id="weapons" class="arms"></div><div id="info"></div></section>
+  <section class="pick"><h2>Wolf</h2><div id="beasts" class="grid"></div></section>
+  <p id="detail"></p>
+  <div class="go"><button id="start">Spielen</button><div class="rank"><b id="lvl"></b><div class="bar"><i id="xpbar"></i></div><span id="xpt"></span></div></div>
+  <details><summary>Steuerung und Einstellungen</summary>
+    <dl class="keys tch"><dt>Links wischen</dt><dd>Laufen. Weit nach oben ziehen sprintet, dort loslassen läuft weiter</dd><dt>Rechts wischen</dt><dd>Umsehen, auch mit dem Finger auf dem Feuerknopf</dd><dt>Zielkreuz</dt><dd>Zielen, als Wolf Spezialangriff</dd><dt>Herz</dt><dd>Als Wolf brüllen und Leben heilen</dd><dt>Pfeile nach oben</dt><dd>Springen, als Wolf an Wänden halten zum Klettern</dd><dt>Waffenleiste</dt><dd>Antippen zum Wechseln, noch einmal zum Nachladen</dd><dt>Punktestand oben</dt><dd>Antippen für die Tabelle</dd></dl>
+    <dl class="keys dsk"><dt>W A S D</dt><dd>Laufen</dd><dt>Umschalt</dt><dd>Sprinten</dd><dt>Leertaste</dt><dd>Springen, als Wolf an Wänden halten zum Klettern</dd><dt>Linke Maustaste</dt><dd>Schießen, als Wolf Krallenhieb</dd><dt>Rechte Maustaste</dt><dd>Zielen, als Wolf Spezialangriff</dd><dt>3 oder F</dt><dd>Verwandeln und zurück</dd><dt>1, 2, 5, Mausrad</dt><dd>Hauptwaffe, Pistole, Messer</dd><dt>R</dt><dd>Nachladen, als Wolf Brüllen und Heilen</dd><dt>4 oder G</dt><dd>Granate</dd><dt>Wandlauf (Wolf)</dt><dd>An einer Wand entlang springen und Leertaste halten, loslassen zum Abspringen</dd><dt>Tab, Esc</dt><dd>Punktestand, Pause</dd></dl>
+    <div class="opts"><label>Gegnerstärke<select id="level"></select></label><label>Startwölfe (Treibjagd)<select id="wolves"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Empfindlichkeit<input id="sens" type="range" min=".2" max="3" step=".05"></label><label>Lautstärke<input id="vol" type="range" min="0" max="1" step=".05"></label><label>Grafik<select id="quality"><option value="0">Schnell</option><option value="1">Ausgewogen</option><option value="2">Schön</option></select></label><label class="tch">Knopfgröße<input id="tk" type="range" min=".75" max="1.35" step=".05"></label></div>
+    <div class="chk"><label><input id="voice" type="checkbox">Ansager bei Serien und Kopftreffern</label><label><input id="tp" type="checkbox">Als Wolf von hinten spielen (3. Person)</label></div>
+    <div class="chk tch"><label><input id="auto" type="checkbox">Automatisch feuern, wenn ein Gegner im Fadenkreuz ist</label><label><input id="assist" type="checkbox">Zielhilfe</label><label><input id="vib" type="checkbox">Vibration</label></div>
+  </details>
+</main>
+
+<div id="hud" hidden>
+  <canvas id="map" width="180" height="180" aria-hidden="true"></canvas>
+  <div id="top"><i id="w0"></i><i id="w1"></i><span id="s0" class="t0"></span><div><b id="clock"></b><small id="goal"></small></div><span id="s1" class="t1"></span></div>
+  <div id="zones"></div><ol id="feed"></ol>
+  <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hitm"></div><div id="scope"></div><div id="dmg"></div><div id="vig"></div><div id="nums"></div><div id="tag"></div>
+  <div id="prog" hidden><span id="progt"></span><div class="bar"><i id="progb"></i></div></div><div id="flash"></div><div id="medal"><svg viewBox="0 0 100 100"><path class="ms" d="M50 3 L91 18 V52 Q88 80 50 97 Q12 80 9 52 V18Z"/><path class="mw" d="M50 80 L42 66 L30 60 L24 44 L27 20 L41 33 L59 33 L73 20 L76 44 L70 60 L58 66Z M36 46 L46 51 L38 53Z M64 46 L54 51 L62 53Z" fill-rule="evenodd"/></svg><i id="medaln"></i><b id="medalt"></b><small id="medalp"></small></div><p id="msg" role="status"></p><p id="tip"></p>
+  <div id="life"><b id="hp"></b><div class="bar"><i id="hpbar"></i></div><small id="form"></small></div>
+  <div id="pulse"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"/><circle id="pring" cx="50" cy="50" r="43" pathLength="100"/><path d="M50 80 L42 66 L30 60 L24 44 L27 20 L41 33 L59 33 L73 20 L76 44 L70 60 L58 66Z M36 46 L46 51 L38 53Z M64 46 L54 51 L62 53Z" fill-rule="evenodd"/></svg><kbd>3</kbd></div>
+  <div id="gun"><b id="ammo"></b><span id="mag"></span><small id="gname"></small></div>
+</div>
+<div id="board" hidden></div>
+<div id="dead" hidden><p id="deadby"></p><b id="deadt"></b><div id="deadpick"></div></div>
+<div id="pause" hidden><h2>Pause</h2><button id="resume">Weiterspielen</button><button id="layout" class="tch">Knöpfe anordnen</button><button id="quit" class="alt">Zum Menü</button></div>
+<div id="end" hidden><h2 id="endt"></h2><p id="endx"></p><div id="endb"></div><div><button id="again">Noch eine Runde</button><button id="tomenu" class="alt">Zum Menü</button></div></div>
+<div id="touch" hidden></div>
+<div id="editbar" hidden><span>Knöpfe an die gewünschte Stelle ziehen</span><button id="editreset">Zurücksetzen</button><button id="editok">Fertig</button></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/data.js"></script><script src="js/load.js"></script><script src="js/audio.js"></script><script src="js/nav.js"></script><script src="js/world.js"></script>
+<script src="js/post.js"></script><script src="js/guns.js"></script><script src="js/models.js"></script><script src="js/human.js"></script><script src="js/fx.js"></script><script src="js/ai.js"></script><script src="js/game.js"></script><script src="js/hud.js"></script><script src="js/touch.js"></script><script src="js/main.js"></script>
+</body>
+</html>
