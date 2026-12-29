@@ -92,9 +92,10 @@
       const l = Math.hypot(I.f, I.s), n = l > 1 ? 1 / l : 1, f = I.f * n, s = I.s * n, sy = Math.sin(e.yaw), cy = Math.cos(e.yaw), wx = (-sy * f + cy * s) * sp, wz = (-cy * f - sy * s) * sp;
       const a = 1 - Math.exp(-(e.ground ? 13 : e.leap > 0 ? .4 : 3.2) * dt); e.vel.x += (wx - e.vel.x) * a; e.vel.z += (wz - e.vel.z) * a; e.leap = Math.max(0, (e.leap || 0) - dt);
       e.climb = false; if (I.jump && e.ground) { e.vel.y = K ? 8.8 : 6.7; e.ground = false; e.jt = .12; } e.jt = Math.max(0, (e.jt || 0) - dt);
+      // b.mid: runde Hindernisse, daran gleitet man seitlich ab
       const step = (ax, d) => { const o = e.pos[ax]; e.pos[ax] = F.clamp(o + d, -HB, HB); const b = W.hit(e.pos.x, e.pos.y + .02, e.pos.z, e.r, e.h - .02); if (!b) return;
         const up = b.y1 - e.pos.y; if (up <= .56 && up > 0 && (e.ground || e.vel.y <= 1 || up < .3) && !W.hit(e.pos.x, b.y1 + .02, e.pos.z, e.r, e.h - .02)) { e.camY -= up; e.pos.y = b.y1 + .001; if (e.vel.y < 0) e.vel.y = 0; return; }
-        e.pos[ax] = o; if (K && I.jump && l > .1 && !e.jt && Math.sign(ax === 'x' ? wx : wz) === Math.sign(d) && Math.abs(ax === 'x' ? wx : wz) > sp * .3) e.climb = true; else e.vel[ax] = 0; };
+        e.pos[ax] = o; if (K && I.jump && l > .1 && !e.jt && Math.sign(ax === 'x' ? wx : wz) === Math.sign(d) && Math.abs(ax === 'x' ? wx : wz) > sp * .3) e.climb = true; else { e.vel[ax] = 0; if (b.mid) { const q = ax === 'x' ? 'z' : 'x', w = e.pos[q], r = w - b.mid[q]; e.pos[q] = F.clamp(w + (r < 0 ? -1 : 1) * Math.abs(d) * .7, -HB, HB); if (Math.abs(r) < .08 || W.hit(e.pos.x, e.pos.y + .02, e.pos.z, e.r, e.h - .02)) e.pos[q] = w; } } };
       step('x', e.vel.x * dt); step('z', e.vel.z * dt);
       this.wallrun(e, I, K, dt);
       if (e.wrun) e.vel.y += ((e.wrt > .7 ? 1.6 : -1.2) - e.vel.y) * (1 - Math.exp(-9 * dt)); else if (e.climb) { e.vel.y = 7.2; e.vel.x *= .7; e.vel.z *= .7; } else e.vel.y -= 19 * dt;

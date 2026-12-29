@@ -49,7 +49,7 @@
     // Nur gemalt, ohne Kollision: Warnstreifen und Teamfarben. Rot liegt auf der Seite von Team 0, Blau gegenüber
     const deco = (x0, y0, z0, x1, y1, z1, tint) => { const [A, B] = tint === 'team' ? [0xe2331c, 0x1f6fe0] : [tint, tint], m = tint === 'haz' ? 'haz' : 'farbe', c = v => m === 'haz' ? 0xffffff : v; W.deco.push({ x0, y0, z0, x1, y1, z1, mat: m, tint: c(A) }, { x0: -x1, y0, z0: -z1, x1: -x0, y1, z1: -z0, mat: m, tint: c(B) }); };
     // Achteckiger Tank: drei unsichtbare Kästen halten auf, gezeichnet wird ein Achteck mit Haube
-    const tank = (x, z, q, h) => { for (const [a, b] of [[1, .42], [.42, 1], [.76, .76]]) sym(x - q * a, 0, z - q * b, x + q * a, h, z + q * b, 'ramp'); W.tanks.push([x, z, q, h], [-x, -z, q, h]); };
+    const tank = (x, z, q, h) => { for (const [a, b] of [[1, .42], [.42, 1], [.76, .76]]) sym(x - q * a, 0, z - q * b, x + q * a, h, z + q * b, 'ramp'); for (const [i, s] of [[6, 1], [4, 1], [2, 1], [5, -1], [3, -1], [1, -1]]) W.boxes[W.boxes.length - i].mid = { x: x * s, z: z * s }; W.tanks.push([x, z, q, h], [-x, -z, q, h]); };
     return { add, sym, wall, stairs, ramp, deco, tank };
   }
   // Licht für alle Karten: klarer Himmel, warme Sonne, kaum Dunst
@@ -68,7 +68,7 @@
         b.wall(-24, 12, -14, 13, 0, 2.7, 'wood', [[-22, -20, 1.1, 2], [-18, -16, 1.1, 2]]); b.wall(-24, 19, -14, 20, 0, 2.7, 'wood', [[-20, -18, 0, 2.4]]); b.wall(-24, 13, -23, 19, 0, 2.7, 'wood', [[15, 17, 0, 2.4]]); b.wall(-15, 13, -14, 19, 0, 2.7, 'wood', [[14, 16, 0, 2.4]]); b.sym(-24, 2.7, 12, -14, 3, 20, 'plate'); b.ramp(-14, 17, 1, 3, 9, 3, 'glas');
         b.sym(-24, 3, 12, -14, 3.9, 12.4, 'wood'); b.sym(-24, 3, 12.4, -23.6, 3.9, 20, 'wood'); b.sym(-20, 3, 15, -18, 4, 16, 'crate'); b.sym(-22.6, 3, 17.4, -20.8, 4.4, 19, 'brick');
         // Wassertürme
-        for (const x of [16, 21.5, 27]) for (const z of [12.6, 18.4]) b.tank(x, z, 2.1, 3.1);
+        for (const x of [18.9, 26.8]) for (const z of [11.5, 19.5]) b.tank(x, z, 2, 3.1);
         // Gewächshaus: Glasschräge, von unten her begehbar
         b.ramp(-21, 1, -1, 6, 8, 3.2, 'glas'); b.ramp(-12, -14, 1, 5, 7, 2.6, 'glas'); b.sym(-14, 0, -14, -12, 2.6, -9, 'brick');
         // Deckung
