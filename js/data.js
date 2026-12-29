@@ -59,12 +59,13 @@ F.MODES = {
   rudelsturm: { name: 'Rudelsturm', goal: 0, time: 0, text: 'Zu viert gegen Wellen von Wölfen. Jede fünfte Welle führt ein Leitwolf an.' },
 };
 F.ROUNDS = 3; // so viele Rundensiege entscheiden das Spiel (nicht im Rudelsturm)
-F.LEVELS = [{ name: 'Welpe', dmg: .4, aim: 2.1, react: .65 }, { name: 'Jäger', dmg: .62, aim: 1.25, react: .4 }, { name: 'Leittier', dmg: .9, aim: .7, react: .24 }];
+F.LEVELS = [{ name: 'Welpe', dmg: .4, aim: 2.1, near: .8, react: .65 }, { name: 'Jäger', dmg: .62, aim: 1.25, near: .4, react: .4 }, { name: 'Leittier', dmg: .9, aim: .7, near: .22, react: .24 }];
 F.BOTNAMES = ['Krähenfuß', 'Rosskamp', 'Mühlbrand', 'Eisenhut', 'Tollkirsche', 'Nachtfrost', 'Dornwald', 'Kienspan', 'Wetterleuchten', 'Holzauge', 'Schlehdorn', 'Bilsenkraut', 'Grauammer', 'Raureif'];
 // Gebrüll: Abklingzeit, geheilter Anteil, Dauer der Heilung, Dauer des Brüllens (Sekunden)
 F.ROAR = { cd: 18, heal: .35, t: 5, dur: 1.2 };
 // Treibjagd: Wolfsleben, Schaden von Bot-Wölfen und Bot-Schützen (gleich gegen dich und gegen Bots), Sekunden bis ein gerissener Bot als Wolf zurückkommt, Leben je Wolf, Sekunden bis ein erlegter Bot-Wolf zurückkommt. wave: Leben im Rudelsturm
-F.TUNE = { hp: 1.25, dmg: .42, gun: .7, back: 22, lives: 3, again: 20, wave: .32 };
+F.TUNE = { hp: 1.25, dmg: .3, gun: .9, back: 22, lives: 3, again: 20, wave: .32 };
+F.BOT_HEAD = .4;
 F.CROWD = 3; // so viele Bots nehmen höchstens dasselbe Ziel ins Visier, außer es steht direkt vor ihnen
 F.PULSE_NEED = 50;
 F.lvlOf = xp => 1 + Math.floor(Math.sqrt(xp / 250));

@@ -35,9 +35,9 @@ F.Bot = class {
     let mx = 0, mz = 0; if (to) { mx = to.x - e.pos.x; mz = to.z - e.pos.z; const l = Math.hypot(mx, mz) || 1; mx /= l; mz /= l; }
     // Mensch im Feuergefecht: seitlich ausweichen, Abstand zu Wölfen halten
     if (T && !e.beast) { this.stT -= dt; if (this.stT <= 0) { this.stT = F.rand(.5, 1.3); this.strafe = Math.random() < .5 ? -1 : 1; } const vx = (T.pos.x - e.pos.x) / Math.max(d, .01), vz = (T.pos.z - e.pos.z) / Math.max(d, .01), back = T.beast ? (d < 13 ? -1 : 0) : d < 6 ? -.6 : F.WEAPONS[e.prim].far < 26 && d > F.WEAPONS[e.prim].near ? .8 : 0, hold = this.goal && this.goal.zone && to; const k = hold && !T.beast ? .75 : .1; mx = mx * k + vx * back - vz * this.strafe * .8; mz = mz * k + vz * back + vx * this.strafe * .8; const nx = e.pos.x + mx * .9, nz = e.pos.z + mz * .9; if (g.world.hit(nx, e.pos.y + .6, nz, .4, 1)) this.strafe *= -1; if (to && to.k) I.jump = I.jump && false; }
-    // Zielen
+    // Zielen. L.near: Wölfe aus der Nähe machen hektisch, sonst träfe fast alles
     let yaw = e.yaw, pitch = 0; if (T) {
-      this.err.t -= dt; const hold = g.t - this.seenT; if (this.err.t <= 0) { this.err.t = F.rand(.2, .5); const s = L.aim * (T.cloak > 0 ? 3 : 1) * (1 + Math.min(T.beast ? 1.6 : 1, T.speed / (T.beast ? 6 : 9))) * Math.max(.45, 1.5 - hold * .5) * .028; this.err.x = F.rand(-s, s); this.err.y = F.rand(-s, s) * .6; }
+      this.err.t -= dt; const hold = g.t - this.seenT; if (this.err.t <= 0) { this.err.t = F.rand(.2, .5); const s = L.aim * (T.cloak > 0 ? 3 : 1) * (1 + Math.min(T.beast ? 1.6 : 1, T.speed / (T.beast ? 6 : 9))) * Math.max(.45, 1.5 - hold * .5) * .028 + (T.beast && !e.beast ? L.near * F.clamp((13 - d) / 8, 0, 1) : 0); this.err.x = F.rand(-s, s); this.err.y = F.rand(-s, s) * .6; }
       const o = g.eye(e), ty = T.pos.y + (T.beast ? .85 : e.beast ? 1.2 : 1.15) - o.y, dx = T.pos.x - o.x, dz = T.pos.z - o.z; yaw = Math.atan2(-dx, -dz) + this.err.x; pitch = Math.atan2(ty, Math.hypot(dx, dz)) + this.err.y;
     } else if (this.look > g.t && this.memory) yaw = Math.atan2(-(this.memory.x - e.pos.x), -(this.memory.z - e.pos.z)); else if (to) yaw = Math.atan2(-mx, -mz);
     const ya = F.angDiff(yaw, e.yaw), ts = (e.beast ? 11 : 7.5) * dt; e.yaw += F.clamp(ya * Math.min(1, 12 * dt), -ts, ts); e.pitch += F.clamp(pitch - e.pitch, -4 * dt, 4 * dt);
